@@ -220,7 +220,7 @@ $('acc').innerHTML=A.map((a,i)=>`<div class="acc-i"><button class="area" type="b
 const accB=[...document.querySelectorAll('#acc .area')];
 const setAcc=(i,open)=>{const b=accB[i],p=b.nextElementSibling;b.setAttribute('aria-expanded',open);b.classList.toggle('on',open);p.hidden=!open};
 accB.forEach((b,i)=>b.addEventListener('click',()=>setAcc(i,b.getAttribute('aria-expanded')!=='true')));
-setAcc(start0,true);
+if(fromHash()!==null)setAcc(start0,true);
 addEventListener('hashchange',()=>{const h=fromHash();if(h!==null){show(h);setAcc(h,true);$('work').scrollIntoView()}});
 const rows=A.flatMap((a,i)=>a.cases.map(c=>{const m=c.client.match(/^(.*?)\s*\(([^)]*)\)\s*$/);return {...c,co:m?m[1]:c.client,ind:m?m[2]:'',area:a.title,i}}));
 let filt=-1;
